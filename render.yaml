@@ -19,4 +19,4 @@ services:
     autoDeploy: true
     envVars:
       - key: BACKEND_URL
-        value: https://diabetes-prediction-api.onrender.com
+        value: https://diabetes-prediction-api-r9of.onrender.com

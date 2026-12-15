@@ -3,7 +3,7 @@
 Predicts whether a patient has diabetes from 8 routine medical measurements, using a tuned **XGBoost** classifier.
 Includes a full analysis notebook, a **Flask REST API**, a **Streamlit** web app, tests, and Docker / Render deployment.
 
-**Live demo:** UI: _link after deploy_ · API: _link after deploy_ (free tier: the first request can take about a minute while the service wakes up)
+**Live demo:** UI: https://diabetes-prediction-ui.onrender.com · API: https://diabetes-prediction-api-r9of.onrender.com (free tier: the first request can take about a minute while the service wakes up)
 
 ## Results (held-out test set, 154 patients)
 
@@ -74,7 +74,7 @@ Retrain: `python notebooks/build_notebook.py` then
 ## API
 
 ```bash
-curl -X POST <API_URL>/api/v1/predict -H "Content-Type: application/json" -d '{
+curl -X POST https://diabetes-prediction-api-r9of.onrender.com/api/v1/predict -H "Content-Type: application/json" -d '{
   "Pregnancies": 6, "Glucose": 148, "BloodPressure": 72, "SkinThickness": 35,
   "Insulin": 0, "BMI": 33.6, "DiabetesPedigreeFunction": 0.627, "Age": 50}'
 ```
