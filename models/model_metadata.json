@@ -1,17 +1,12 @@
 {
-  "model_name": "XGBoost (tuned)",
+  "model_name": "XGBoost (tuned, 5 features, monotone)",
   "xgboost_version": "3.3.0",
   "features": [
-    "Pregnancies",
     "Glucose",
-    "BloodPressure",
-    "SkinThickness",
-    "Insulin",
     "BMI",
-    "DiabetesPedigreeFunction",
     "Age",
-    "Glucose_x_BMI",
-    "Insulin_per_Glucose"
+    "DiabetesPedigreeFunction",
+    "Pregnancies"
   ],
   "raw_columns": [
     "Pregnancies",
@@ -23,37 +18,58 @@
     "DiabetesPedigreeFunction",
     "Age"
   ],
-  "threshold": 0.3135,
-  "target_recall": 0.8,
+  "threshold": 0.3392,
+  "threshold_rule": "max F1 (out-of-fold)",
   "best_params": {
-    "colsample_bytree": 0.67668,
-    "gamma": 1.75097,
-    "learning_rate": 0.01262,
-    "max_depth": 2,
-    "min_child_weight": 4,
-    "n_estimators": 291,
-    "reg_alpha": 0.04748,
-    "reg_lambda": 0.5633,
-    "scale_pos_weight": 1.0,
-    "subsample": 0.72381
+    "colsample_bytree": 0.78861,
+    "gamma": 0.0026,
+    "learning_rate": 0.01438,
+    "max_depth": 3,
+    "min_child_weight": 7,
+    "n_estimators": 555,
+    "reg_alpha": 0.13689,
+    "reg_lambda": 2.03489,
+    "subsample": 0.84622
   },
-  "cv_roc_auc": 0.8332,
+  "cv_roc_auc": 0.8402,
   "test_metrics": {
-    "roc_auc": 0.8163,
-    "accuracy": 0.7208,
-    "precision": 0.5775,
-    "recall": 0.7593,
-    "f1": 0.656,
-    "accuracy_at_0.5": 0.7143
+    "roc_auc": 0.8256,
+    "accuracy": 0.7338,
+    "precision": 0.597,
+    "recall": 0.7407,
+    "f1": 0.6612,
+    "accuracy_at_0.5": 0.7468
+  },
+  "cv_all_data": {
+    "roc_auc": {
+      "mean": 0.84,
+      "std": 0.028
+    },
+    "accuracy": {
+      "mean": 0.749,
+      "std": 0.03
+    },
+    "precision": {
+      "mean": 0.611,
+      "std": 0.041
+    },
+    "recall": {
+      "mean": 0.789,
+      "std": 0.066
+    },
+    "f1": {
+      "mean": 0.687,
+      "std": 0.036
+    }
   },
   "confusion_matrix": [
     [
-      70,
-      30
+      73,
+      27
     ],
     [
-      13,
-      41
+      14,
+      40
     ]
   ],
   "n_train": 614,
@@ -68,12 +84,12 @@
       "roc_auc_std": 0.026
     },
     {
-      "model": "XGBoost (tuned)",
-      "roc_auc": 0.833,
-      "accuracy": 0.769,
-      "recall": 0.563,
-      "f1": 0.629,
-      "roc_auc_std": 0.032
+      "model": "XGBoost (tuned, 5 features, monotone)",
+      "roc_auc": 0.84,
+      "accuracy": 0.765,
+      "recall": 0.589,
+      "f1": 0.636,
+      "roc_auc_std": 0.033
     },
     {
       "model": "Random Forest",
@@ -92,17 +108,32 @@
       "roc_auc_std": 0.036
     }
   ],
+  "feature_sets": [
+    {
+      "feature set": "all 10 features",
+      "n_features": 10,
+      "cv_roc_auc": 0.8333,
+      "std": 0.0328
+    },
+    {
+      "feature set": "8 raw measurements",
+      "n_features": 8,
+      "cv_roc_auc": 0.836,
+      "std": 0.0329
+    },
+    {
+      "feature set": "5 strongest features",
+      "n_features": 5,
+      "cv_roc_auc": 0.8402,
+      "std": 0.0329
+    }
+  ],
   "feature_importance": {
-    "Glucose_x_BMI": 0.2443,
-    "Glucose": 0.1876,
-    "Age": 0.0988,
-    "BMI": 0.0967,
-    "Insulin": 0.0865,
-    "Pregnancies": 0.0768,
-    "DiabetesPedigreeFunction": 0.0644,
-    "SkinThickness": 0.0534,
-    "Insulin_per_Glucose": 0.0484,
-    "BloodPressure": 0.043
+    "Glucose": 0.4011,
+    "BMI": 0.2064,
+    "Age": 0.1773,
+    "DiabetesPedigreeFunction": 0.115,
+    "Pregnancies": 0.1002
   },
   "healthy_medians": {
     "Pregnancies": 2.0,

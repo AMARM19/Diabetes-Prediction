@@ -74,3 +74,10 @@ def test_csv_matches_notebook_test_metrics(client):
     (tn, fp), (fn, tp) = meta["confusion_matrix"]
     ev = r.json["evaluation"]
     assert ev["caught"] == tp and ev["false_alarms"] == fp
+
+
+def test_monotone_in_glucose(client):
+    base = patient(SAMPLES[0])
+    rows = [base | {"Glucose": g} for g in range(60, 200, 10)]
+    probs = [r["diabetes_probability"] for r in client.post("/api/v1/predict", json={"patients": rows}).json["results"]]
+    assert all(b >= a for a, b in zip(probs, probs[1:]))

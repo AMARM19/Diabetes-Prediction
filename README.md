@@ -7,38 +7,45 @@ Includes a full analysis notebook, a **Flask REST API**, a **Streamlit** web app
 
 ## Results (held-out test set, 154 patients)
 
-| Metric | Value |
-|---|---|
-| ROC-AUC | **0.816** |
-| Recall (diabetics caught) | **0.76** (41 of 54) |
-| Precision | 0.58 |
-| Accuracy | 0.72 |
-| F1 | 0.66 |
+| Metric | v1 | **v2 (current)** |
+|---|---|---|
+| ROC-AUC | 0.816 | **0.826** |
+| Accuracy | 0.721 | **0.734** |
+| Precision | 0.578 | **0.597** |
+| F1 | 0.656 | **0.661** |
+| Recall (diabetics caught) | 0.759 (41 of 54) | 0.741 (40 of 54) |
+| False alarms (of 100 non-diabetic) | 30 | **27** |
 
-The decision threshold (0.31) was chosen on out-of-fold training predictions to keep recall near 0.80. In screening, a missed
-diabetic costs more than a false alarm, which only means one more blood test.
+v2 keeps the 5 strongest measurements, adds **monotone constraints** (predicted risk can only rise when glucose, BMI, age,
+family history or pregnancies rise) and sets the threshold (0.34) to maximise F1 on out-of-fold training predictions.
+Every choice was made by cross-validation on the training set; the test set was scored once, at the end.
+
+**Stability check**, 10 × 5-fold cross-validation over all 768 patients (threshold re-chosen inside each fold):
+ROC-AUC **0.84 ± 0.03**, accuracy 0.75 ± 0.03, precision 0.61 ± 0.04, recall 0.79 ± 0.07, F1 0.69 ± 0.04.
+That is about the ceiling of this dataset with honest validation. Much higher scores seen online usually come from leakage,
+such as filling missing values with per-class medians (which uses the answer) or oversampling before the train/test split.
 
 Cross-validated ROC-AUC (5-fold × 3 repeats, training set):
 
 | Model | ROC-AUC |
 |---|---|
 | Logistic Regression | 0.841 |
-| **XGBoost (tuned)** | **0.833** |
+| **XGBoost (tuned, 5 features, monotone)** | **0.840** |
 | Random Forest | 0.829 |
 | XGBoost (default) | 0.773 |
 
-Tuning (80-trial randomized search) lifted XGBoost from 0.77 to 0.83 by moving to shallow (depth 2), slow-learning, regularised trees.
-On this small dataset it is level with logistic regression (the gap is within one standard deviation).
-XGBoost is kept because it handles the missing values natively and captures interactions such as glucose × BMI.
+Tuning lifted XGBoost from 0.77 to 0.84, level with logistic regression (the gap is far within one standard deviation).
+XGBoost is kept because it handles missing values natively and the monotone constraints keep it medically sensible.
 
 ## Approach
 
 1. **Data:** [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database), 768 women aged 21+, 35% diabetic.
 2. **Missing values:** zeros in Glucose, BloodPressure, SkinThickness, Insulin and BMI are impossible values (not recorded).
    They are turned into NaN and XGBoost learns where missing values should go at each split, so nothing is imputed.
-3. **Features:** the 8 measurements plus `Glucose_x_BMI` and `Insulin_per_Glucose`.
+3. **Feature selection:** all 10 features (8 measurements + `Glucose_x_BMI`, `Insulin_per_Glucose`), the 8 raw ones and the
+   5 strongest scored within noise of each other in CV (0.833 / 0.836 / 0.840), so the simplest set was kept.
 4. **Validation:** stratified 80/20 split; all tuning and threshold choices use cross-validation on the training set only.
-5. **Explainability:** glucose (alone and as glucose × BMI) carries over 40% of the model's gain, then age and BMI.
+5. **Explainability:** glucose carries 40% of the model's gain, then BMI (21%), age (18%), family history (12%) and pregnancies (10%).
 
 ![Test results](reports/figures/test_results.png)
 ![Feature importance](reports/figures/feature_importance.png)

@@ -45,7 +45,7 @@ class DiabetesModel:
         self.samples = json.loads(samples.read_text()) if samples.exists() else []
 
     def score(self, rows) -> list[float]:
-        X = build_features(rows)
+        X = build_features(rows)[self.meta["features"]]  # the model uses a subset of the engineered features
         return self.booster.predict(xgb.DMatrix(X)).tolist()
 
     def result(self, p: float) -> dict:

@@ -105,8 +105,17 @@ with tab_model:
         col.metric(lab, f"{m[k]:.3f}")
     (tn, fp), (fn, tp) = meta["confusion_matrix"]
     st.write(f"Caught **{tp} of {tp + fn}** diabetic patients; **{fp}** false alarms among **{tn + fp}** non-diabetic patients. "
-             f"The threshold ({meta['threshold']:.2f}) was set on training data to favour recall, because missing a diabetic "
-             "costs more than an extra blood test.")
+             f"The threshold ({meta['threshold']:.2f}) maximises F1 on out-of-fold training predictions.")
+    if "cv_all_data" in meta:
+        st.subheader("Stability check: 10 × 5-fold cross-validation on all 768 patients")
+        cols = st.columns(5)
+        for col, (k, lab) in zip(cols, [("roc_auc", "ROC-AUC"), ("accuracy", "Accuracy"), ("precision", "Precision"),
+                                         ("recall", "Recall"), ("f1", "F1")]):
+            v = meta["cv_all_data"][k]
+            col.metric(lab, f"{v['mean']:.2f} ± {v['std']:.2f}")
+        st.caption("154 test patients is a small sample, so these averages over 50 different splits are the steadier estimate.")
+    st.write(f"The model uses the 5 strongest measurements ({', '.join(meta['features'])}) with monotone constraints: "
+             "predicted risk can only go up when any of them goes up. The other inputs are accepted but not used.")
     c1, c2 = st.columns(2)
     with c1:
         st.subheader("Model comparison (5-fold CV × 3)")
