@@ -1,0 +1,117 @@
+{
+  "model_name": "XGBoost (tuned)",
+  "xgboost_version": "3.3.0",
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Glucose_x_BMI",
+    "Insulin_per_Glucose"
+  ],
+  "raw_columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "threshold": 0.3135,
+  "target_recall": 0.8,
+  "best_params": {
+    "colsample_bytree": 0.67668,
+    "gamma": 1.75097,
+    "learning_rate": 0.01262,
+    "max_depth": 2,
+    "min_child_weight": 4,
+    "n_estimators": 291,
+    "reg_alpha": 0.04748,
+    "reg_lambda": 0.5633,
+    "scale_pos_weight": 1.0,
+    "subsample": 0.72381
+  },
+  "cv_roc_auc": 0.8332,
+  "test_metrics": {
+    "roc_auc": 0.8163,
+    "accuracy": 0.7208,
+    "precision": 0.5775,
+    "recall": 0.7593,
+    "f1": 0.656,
+    "accuracy_at_0.5": 0.7143
+  },
+  "confusion_matrix": [
+    [
+      70,
+      30
+    ],
+    [
+      13,
+      41
+    ]
+  ],
+  "n_train": 614,
+  "n_test": 154,
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.841,
+      "accuracy": 0.761,
+      "recall": 0.709,
+      "f1": 0.676,
+      "roc_auc_std": 0.026
+    },
+    {
+      "model": "XGBoost (tuned)",
+      "roc_auc": 0.833,
+      "accuracy": 0.769,
+      "recall": 0.563,
+      "f1": 0.629,
+      "roc_auc_std": 0.032
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.829,
+      "accuracy": 0.754,
+      "recall": 0.645,
+      "f1": 0.646,
+      "roc_auc_std": 0.032
+    },
+    {
+      "model": "XGBoost (default)",
+      "roc_auc": 0.773,
+      "accuracy": 0.726,
+      "recall": 0.58,
+      "f1": 0.595,
+      "roc_auc_std": 0.036
+    }
+  ],
+  "feature_importance": {
+    "Glucose_x_BMI": 0.2443,
+    "Glucose": 0.1876,
+    "Age": 0.0988,
+    "BMI": 0.0967,
+    "Insulin": 0.0865,
+    "Pregnancies": 0.0768,
+    "DiabetesPedigreeFunction": 0.0644,
+    "SkinThickness": 0.0534,
+    "Insulin_per_Glucose": 0.0484,
+    "BloodPressure": 0.043
+  },
+  "healthy_medians": {
+    "Pregnancies": 2.0,
+    "Glucose": 107.0,
+    "BloodPressure": 70.0,
+    "SkinThickness": 27.0,
+    "Insulin": 102.5,
+    "BMI": 30.1,
+    "DiabetesPedigreeFunction": 0.34,
+    "Age": 27.0
+  }
+}

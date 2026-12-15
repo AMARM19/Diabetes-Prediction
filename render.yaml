@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint > this repo. Creates two free Docker web services.
+# If Render gives the API a different URL, set BACKEND_URL on the UI service to it.
+services:
+  - type: web
+    name: diabetes-prediction-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+
+  - type: web
+    name: diabetes-prediction-ui
+    runtime: docker
+    plan: free
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: BACKEND_URL
+        value: https://diabetes-prediction-api.onrender.com

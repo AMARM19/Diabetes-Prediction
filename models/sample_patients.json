@@ -1,0 +1,98 @@
+[
+  {
+    "label": "Test patient #712 (diabetic)",
+    "actual": 1,
+    "Pregnancies": 10.0,
+    "Glucose": 129.0,
+    "BloodPressure": 62.0,
+    "SkinThickness": 36.0,
+    "Insulin": 0.0,
+    "BMI": 41.2,
+    "DiabetesPedigreeFunction": 0.441,
+    "Age": 38.0
+  },
+  {
+    "label": "Test patient #635 (diabetic)",
+    "actual": 1,
+    "Pregnancies": 13.0,
+    "Glucose": 104.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 0.0,
+    "Insulin": 0.0,
+    "BMI": 31.2,
+    "DiabetesPedigreeFunction": 0.465,
+    "Age": 38.0
+  },
+  {
+    "label": "Test patient #424 (diabetic)",
+    "actual": 1,
+    "Pregnancies": 8.0,
+    "Glucose": 151.0,
+    "BloodPressure": 78.0,
+    "SkinThickness": 32.0,
+    "Insulin": 210.0,
+    "BMI": 42.9,
+    "DiabetesPedigreeFunction": 0.516,
+    "Age": 36.0
+  },
+  {
+    "label": "Test patient #746 (diabetic)",
+    "actual": 1,
+    "Pregnancies": 1.0,
+    "Glucose": 147.0,
+    "BloodPressure": 94.0,
+    "SkinThickness": 41.0,
+    "Insulin": 0.0,
+    "BMI": 49.3,
+    "DiabetesPedigreeFunction": 0.358,
+    "Age": 27.0
+  },
+  {
+    "label": "Test patient #244 (not diabetic)",
+    "actual": 0,
+    "Pregnancies": 2.0,
+    "Glucose": 146.0,
+    "BloodPressure": 76.0,
+    "SkinThickness": 35.0,
+    "Insulin": 194.0,
+    "BMI": 38.2,
+    "DiabetesPedigreeFunction": 0.329,
+    "Age": 29.0
+  },
+  {
+    "label": "Test patient #513 (not diabetic)",
+    "actual": 0,
+    "Pregnancies": 2.0,
+    "Glucose": 91.0,
+    "BloodPressure": 62.0,
+    "SkinThickness": 0.0,
+    "Insulin": 0.0,
+    "BMI": 27.3,
+    "DiabetesPedigreeFunction": 0.525,
+    "Age": 22.0
+  },
+  {
+    "label": "Test patient #330 (not diabetic)",
+    "actual": 0,
+    "Pregnancies": 8.0,
+    "Glucose": 118.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 19.0,
+    "Insulin": 0.0,
+    "BMI": 23.1,
+    "DiabetesPedigreeFunction": 1.476,
+    "Age": 46.0
+  },
+  {
+    "label": "Test patient #527 (not diabetic)",
+    "actual": 0,
+    "Pregnancies": 3.0,
+    "Glucose": 116.0,
+    "BloodPressure": 74.0,
+    "SkinThickness": 15.0,
+    "Insulin": 105.0,
+    "BMI": 26.3,
+    "DiabetesPedigreeFunction": 0.107,
+    "Age": 24.0
+  }
+]
